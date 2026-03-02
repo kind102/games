@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Game Portal | Premium Collection</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <header>
+        <nav class="glass-container">
+            <h1 class="logo">MINI<span>GAMES</span></h1>
+            <div class="nav-links">
+                <a href="#" class="active" onclick="showDashboard(); return false;">Play</a>
+                <a href="#" onclick="showHighScores(); return false;">High Scores</a>
+                <a href="#" onclick="showSettings(); return false;">Settings</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="app-container">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="view">
+            <div class="hero-section">
+                <h2>Welcome to the <span>Premium</span> Game Portal</h2>
+                <p>Select a game and start your journey.</p>
+            </div>
+
+            <div class="game-grid">
+                <div class="game-card glass-container clickable" id="btn-tetris" onclick="loadGame('tetris')">
+                    <div class="game-icon">🧱</div>
+                    <h3>Tetris</h3>
+                    <p>The classic block-stacking puzzle game.</p>
+                    <div class="card-highscore" id="hs-tetris">Best: -</div>
+                    <span class="badge">Popular</span>
+                </div>
+
+                <div class="game-card glass-container clickable" id="btn-snake" onclick="loadGame('snake')">
+                    <div class="game-icon">🐍</div>
+                    <h3>Snake</h3>
+                    <p>Classic hungry snake game.</p>
+                    <div class="card-highscore" id="hs-snake">Best: -</div>
+                </div>
+
+                <div class="game-card glass-container clickable" id="btn-2048" onclick="loadGame('2048')">
+                    <div class="game-icon">🧩</div>
+                    <h3>2048</h3>
+                    <p>Combine numbers to reach 2048!</p>
+                    <div class="card-highscore" id="hs-2048">Best: -</div>
+                </div>
+
+                <div class="game-card glass-container clickable" id="btn-blockpuzzle" onclick="loadGame('blockpuzzle')">
+                    <div class="game-icon">🟦</div>
+                    <h3>Block Puzzle</h3>
+                    <p>Place blocks to clear rows & columns!</p>
+                    <div class="card-highscore" id="hs-blockpuzzle">Best: -</div>
+                </div>
+
+                <div class="game-card glass-container clickable" id="btn-watersort" onclick="loadGame('watersort')">
+                    <div class="game-icon">💧</div>
+                    <h3>Water Sort</h3>
+                    <p>Sort colored water into matching tubes!</p>
+                    <div class="card-highscore" id="hs-watersort">Best: -</div>
+                    <span class="badge">New</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- High Scores Section -->
+        <section id="highscores-view" class="view hidden">
+            <div class="section-header">
+                <button class="btn-back glass-container" onclick="showDashboard()">← Back</button>
+                <h2>🏆 High Scores</h2>
+            </div>
+            <div class="highscores-grid">
+                <div class="highscore-card glass-container">
+                    <h3>🧱 Tetris</h3>
+                    <ol id="hs-table-tetris" class="score-list">
+                        <li>No scores yet</li>
+                    </ol>
+                </div>
+                <div class="highscore-card glass-container">
+                    <h3>🐍 Snake</h3>
+                    <ol id="hs-table-snake" class="score-list">
+                        <li>No scores yet</li>
+                    </ol>
+                </div>
+                <div class="highscore-card glass-container">
+                    <h3>🧩 2048</h3>
+                    <ol id="hs-table-2048" class="score-list">
+                        <li>No scores yet</li>
+                    </ol>
+                </div>
+                <div class="highscore-card glass-container">
+                    <h3>🟦 Block Puzzle</h3>
+                    <ol id="hs-table-blockpuzzle" class="score-list">
+                        <li>No scores yet</li>
+                    </ol>
+                </div>
+                <div class="highscore-card glass-container">
+                    <h3>💧 Water Sort</h3>
+                    <ol id="hs-table-watersort" class="score-list">
+                        <li>No scores yet</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-view" class="view hidden">
+            <div class="section-header">
+                <button class="btn-back glass-container" onclick="showDashboard()">← Back</button>
+                <h2>⚙️ Settings</h2>
+            </div>
+            <div class="settings-form glass-container">
+                <div class="settings-group">
+                    <label for="input-player-name">Player Name</label>
+                    <input type="text" id="input-player-name" placeholder="Enter your name" class="glass-input">
+                </div>
+                <div class="settings-group">
+                    <label for="input-sheets-url">Google Sheets URL</label>
+                    <input type="text" id="input-sheets-url" placeholder="Paste your Web App URL here"
+                        class="glass-input">
+                    <small>Go to <a href="#" style="color: var(--primary-color);">google_apps_script.js</a> for setup
+                        instructions.</small>
+                </div>
+                <button id="btn-save-settings" class="btn-primary" onclick="saveSettings()">Save Settings</button>
+                <div id="settings-status" class="settings-status hidden">✅ Settings saved!</div>
+            </div>
+        </section>
+
+        <!-- Game Player Section -->
+        <section id="game-player" class="view hidden">
+            <div class="game-header">
+                <button class="btn-back glass-container" onclick="showDashboard()">← Back</button>
+                <h2 id="current-game-title">Tetris</h2>
+                <div id="game-stats" class="glass-container">
+                    <div class="stat">Score: <span id="score">0</span></div>
+                    <div class="stat">Level: <span id="level">1</span></div>
+                    <div class="stat highscore-stat">Best: <span id="current-best">0</span></div>
+                </div>
+            </div>
+
+            <div class="game-canvas-container glass-container" id="canvas-container">
+                <canvas id="game-canvas"></canvas>
+                <div id="game-overlay" class="hidden">
+                    <div class="overlay-content">
+                        <h2 id="overlay-title">Paused</h2>
+                        <button id="btn-resume" class="btn-primary">Resume</button>
+                        <button id="btn-restart" class="btn-secondary">Restart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-controls glass-container">
+                <div class="control-hint"><span>← →</span> Move</div>
+                <div class="control-hint"><span>↑</span> Rotate</div>
+                <div class="control-hint"><span>↓</span> Soft Drop</div>
+                <div class="control-hint"><span>Space</span> Hard Drop</div>
+                <div class="control-hint"><span>P</span> Pause</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mini-Game Portal. Crafted for Excellence.</p>
+    </footer>
+
+    <script src="scoreManager.js"></script>
+    <script src="tetris.js"></script>
+    <script src="snake.js"></script>
+    <script src="2048.js"></script>
+    <script src="blockpuzzle.js"></script>
+    <script src="watercolorsort.js"></script>
+    <script>
+        let currentGame = null;
+
+        // Update card high scores on load
+        function refreshCardScores() {
+            ['tetris', 'snake', '2048', 'blockpuzzle', 'watersort'].forEach(gameId => {
+                const scores = window.ScoreManager.getScores(gameId);
+                const el = document.getElementById('hs-' + gameId);
+                if (el && scores.length > 0) {
+                    el.textContent = 'Best: ' + scores[0].score;
+                }
+            });
+        }
+
+        function loadGame(gameId) {
+            hideAllViews();
+            document.getElementById('game-player').classList.remove('hidden');
+
+            currentGame = gameId;
+            // Show current best score
+            const scores = window.ScoreManager.getScores(gameId);
+            document.getElementById('current-best').textContent = scores.length > 0 ? scores[0].score : 0;
+
+            if (gameId === 'tetris') {
+                document.getElementById('current-game-title').innerText = 'Tetris';
+                if (window.startTetris) window.startTetris();
+            } else if (gameId === 'snake') {
+                document.getElementById('current-game-title').innerText = 'Snake';
+                if (window.startSnake) window.startSnake();
+            } else if (gameId === '2048') {
+                document.getElementById('current-game-title').innerText = '2048';
+                if (window.start2048) window.start2048();
+            } else if (gameId === 'blockpuzzle') {
+                document.getElementById('current-game-title').innerText = 'Block Puzzle';
+                if (window.startBlockPuzzle) window.startBlockPuzzle();
+            } else if (gameId === 'watersort') {
+                document.getElementById('current-game-title').innerText = 'Water Sort';
+                if (window.startWaterSort) window.startWaterSort();
+            }
+        }
+
+        function hideAllViews() {
+            document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+        }
+
+        function showDashboard() {
+            if (currentGame === 'tetris' && window.stopTetris) window.stopTetris();
+            if (currentGame === 'snake' && window.stopSnake) window.stopSnake();
+            if (currentGame === '2048' && window.stop2048) window.stop2048();
+            if (currentGame === 'blockpuzzle' && window.stopBlockPuzzle) window.stopBlockPuzzle();
+            if (currentGame === 'watersort' && window.stopWaterSort) window.stopWaterSort();
+            currentGame = null;
+
+            hideAllViews();
+            document.getElementById('dashboard').classList.remove('hidden');
+            refreshCardScores();
+        }
+
+        function showHighScores() {
+            hideAllViews();
+            document.getElementById('highscores-view').classList.remove('hidden');
+
+            ['tetris', 'snake', '2048', 'blockpuzzle', 'watersort'].forEach(gameId => {
+                const scores = window.ScoreManager.getScores(gameId);
+                const el = document.getElementById('hs-table-' + gameId);
+                if (scores.length === 0) {
+                    el.innerHTML = '<li>No scores yet</li>';
+                } else {
+                    el.innerHTML = scores.map((s, i) =>
+                        `<li><span class="rank">${i + 1}.</span> <span class="name">${s.player}</span> <span class="pts">${s.score}</span></li>`
+                    ).join('');
+                }
+            });
+        }
+
+        function showSettings() {
+            hideAllViews();
+            document.getElementById('settings-view').classList.remove('hidden');
+            document.getElementById('input-player-name').value = window.ScoreManager.getPlayerName();
+            document.getElementById('input-sheets-url').value = window.ScoreManager.getSheetsUrl();
+            document.getElementById('settings-status').classList.add('hidden');
+        }
+
+        function saveSettings() {
+            const name = document.getElementById('input-player-name').value.trim();
+            const url = document.getElementById('input-sheets-url').value.trim();
+            window.ScoreManager.setPlayerName(name);
+            window.ScoreManager.setSheetsUrl(url);
+            const status = document.getElementById('settings-status');
+            status.classList.remove('hidden');
+            setTimeout(() => status.classList.add('hidden'), 2000);
+        }
+
+        // Init
+        refreshCardScores();
+
+        // Dynamic Restart button - works for all games
+        document.getElementById('btn-restart').onclick = function () {
+            if (currentGame) loadGame(currentGame);
+        };
+
+        // Dynamic Resume button - each game exposes togglePause
+        document.getElementById('btn-resume').onclick = function () {
+            if (currentGame === 'tetris' && window.togglePauseTetris) window.togglePauseTetris();
+            else if (currentGame === 'snake' && window.togglePauseSnake) window.togglePauseSnake();
+            else if (currentGame === '2048' && window.togglePause2048) window.togglePause2048();
+            else if (currentGame === 'blockpuzzle' && window.togglePauseBlockPuzzle) window.togglePauseBlockPuzzle();
+            else if (currentGame === 'watersort' && window.togglePauseWaterSort) window.togglePauseWaterSort();
+        };
+    </script>
+</body>
+
+</html>
